@@ -42,11 +42,21 @@ first-tool-call/
 
 1. **Get a free API key** from [Google AI Studio](https://aistudio.google.com/apikey).
 2. **Create and activate a virtual environment:**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-   *(macOS/Linux: `source .venv/bin/activate`)*
+   - PowerShell:
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     ```
+   - Command Prompt (`cmd.exe`):
+     ```cmd
+     python -m venv .venv
+     .\.venv\Scripts\activate.bat
+     ```
+   - macOS / Linux:
+     ```bash
+     python -m venv .venv
+     source .venv/bin/activate
+     ```
 3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
