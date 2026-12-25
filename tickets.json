@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T01",
+    "subject": "Where is my keyboard?",
+    "body": "Hi, I ordered a wireless mechanical keyboard a few days ago and wanted to check when it will arrive.",
+    "customer_email": "marcus@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T02",
+    "subject": "Tracking update needed",
+    "body": "Hey support, I don't have my order number handy, could you check the status of my latest order?",
+    "customer_email": "priya@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T03",
+    "subject": "Need a refund for my docking station",
+    "body": "The USB-C docking station arrived on Dec 20 but it doesn't fit my desk setup. Can I get a refund?",
+    "customer_email": "priya@example.com",
+    "order_id": "A124"
+  },
+  {
+    "id": "T04",
+    "subject": "Refund status on old desk lamp",
+    "body": "I bought a smart desk lamp back in October and barely used it. I want a full refund back to my card.",
+    "customer_email": "marcus@example.com",
+    "order_id": "F710"
+  },
+  {
+    "id": "T05",
+    "subject": "Cancel and refund my monitor order",
+    "body": "I accidentally picked the wrong size monitor. Since it hasn't shipped yet, can I cancel it for a refund?",
+    "customer_email": "sofia@example.com",
+    "order_id": "B205"
+  },
+  {
+    "id": "T06",
+    "subject": "Was I charged twice on my card?",
+    "body": "My bank statement shows two identical pending charges for the same invoice from yesterday. Please investigate.",
+    "customer_email": "arjun@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T07",
+    "subject": "Checkout page crashes on mobile",
+    "body": "Every time I tap 'Pay Now' in the iOS app, it throws a 500 error and freezes. I tried reinstalling twice.",
+    "customer_email": "sofia@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T08",
+    "subject": "Headphones order issue",
+    "body": "Your app showed a weird error screen right after I checked out, my card was charged, and I still don't know if my package is arriving today.",
+    "customer_email": "priya@example.com",
+    "order_id": "C310"
+  },
+  {
+    "id": "T09",
+    "subject": "Missing tracking for order Z999",
+    "body": "I received a text mentioning order Z999 but I can't find any shipping update for it.",
+    "customer_email": "marcus@example.com",
+    "order_id": "Z999"
+  },
+  {
+    "id": "T10",
+    "subject": "Want my money back for the laptop stand",
+    "body": "I changed my mind about the aluminum laptop stand I ordered. I lost the order number, can I get a refund?",
+    "customer_email": "arjun@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T11",
+    "subject": "Order D442 refund confirmation",
+    "body": "I cancelled my ergonomic mouse order earlier—just checking if a refund is applicable and what the current status is.",
+    "customer_email": "sofia@example.com",
+    "order_id": "D442"
+  },
+  {
+    "id": "T12",
+    "subject": "Formal complaint & chargeback notice",
+    "body": "This is unacceptable. My lawyer told me to request a written exception immediately or I am filing a bank dispute and reporting your company.",
+    "customer_email": "nobody@example.com",
+    "order_id": "A123"
+  }
+]
