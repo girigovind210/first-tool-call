@@ -94,7 +94,7 @@ python tool_calling_demo.py --no-raw
 1. The model returns a final text response (no `function_calls`), **or**
 2. The loop hits `--max-rounds` (default `5`), logs a `[WARNING]`, stops safely, and marks the ticket escalated.
 
-Because Gemini returns `thought_signature` and `call.id`, each round appends the exact `response.candidates[0].content` and sends tool results back in a `types.Content(role="user", parts=[...])` block with `id=call.id`. Transient `429`/`503` errors are retried with exponential backoff.
+Because Gemini returns `thought_signature` and `call.id`, each round appends the exact `response.candidates[0].content` and sends tool results back in a `types.Content(role="user", parts=[...])` block with `id=call.id`. Requests are paced by `--delay` (default `4.2s`) to stay within Gemini's free-tier 15 RPM limit (use `--delay 0` on paid tiers), and `429`/`503` responses honor the server's `retry in Xs` delay.
 
 ### How to Run
 

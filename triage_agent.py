@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import date
@@ -383,18 +384,36 @@ Draft Reply: <short, polite, grounded reply (2-4 sentences) referencing only fac
 # 5. Multi-round tool-calling loop with safety cap
 # ---------------------------------------------------------------------------
 
+_LAST_REQUEST_TS = 0.0
+
+
+def _extract_retry_seconds(exc: errors.APIError, fallback: float) -> float:
+    """Read server-suggested retry delay from a Gemini 429 error message if present."""
+    match = re.search(r"retry in (\d+(?:\.\d+)?)s", str(exc), re.IGNORECASE)
+    if match:
+        return float(match.group(1)) + 2.0
+    return fallback
+
+
 def generate_with_retry(
     client: genai.Client,
     *,
     model: str,
     contents: list[types.Content],
     config: types.GenerateContentConfig,
-    retries: int = 4,
+    retries: int = 5,
+    min_interval: float = 4.2,
 ) -> types.GenerateContentResponse:
-    """Call Gemini with simple backoff for transient 503/429 errors."""
-    delay = 2.0
+    """Call Gemini with free-tier RPM pacing and server-guided 429/503 retries."""
+    global _LAST_REQUEST_TS
+    delay = 5.0
     for attempt in range(1, retries + 1):
+        if min_interval > 0 and _LAST_REQUEST_TS > 0:
+            elapsed = time.monotonic() - _LAST_REQUEST_TS
+            if elapsed < min_interval:
+                time.sleep(min_interval - elapsed)
         try:
+            _LAST_REQUEST_TS = time.monotonic()
             return client.models.generate_content(
                 model=model,
                 contents=contents,
@@ -403,11 +422,12 @@ def generate_with_retry(
         except errors.APIError as exc:
             status = getattr(exc, "code", None)
             if status in {429, 500, 503, 504} and attempt < retries:
+                wait_for = _extract_retry_seconds(exc, delay) if status == 429 else delay
                 print(
-                    f"[RETRY] Transient HTTP {status} (attempt {attempt}/{retries}); "
-                    f"waiting {delay:.1f}s..."
+                    f"[RETRY] HTTP {status} (attempt {attempt}/{retries}); "
+                    f"waiting {wait_for:.1f}s..."
                 )
-                time.sleep(delay)
+                time.sleep(wait_for)
                 delay *= 2
                 continue
             raise
@@ -432,6 +452,7 @@ def run_triage_agent(
     max_rounds: int = 5,
     system_prompt: str = SYSTEM_PROMPT,
     force_tool_calling: bool = False,
+    min_interval: float = 4.2,
 ) -> dict[str, Any]:
     """Run the multi-round triage agent loop for a single ticket."""
     print(f"\n{'=' * 74}")
@@ -475,6 +496,7 @@ def run_triage_agent(
             model=model,
             contents=contents,
             config=config,
+            min_interval=min_interval,
         )
 
         if not response.candidates or response.candidates[0].content is None:
@@ -639,6 +661,12 @@ def main() -> int:
         help="Verify the safety cap using a deliberately confusing ticket.",
     )
     parser.add_argument(
+        "--delay",
+        type=float,
+        default=4.2,
+        help="Minimum seconds between API requests to stay under free-tier 15 RPM (default: 4.2; use 0 on paid tiers).",
+    )
+    parser.add_argument(
         "--model",
         default=default_model,
         help=f"Gemini model ID (default: {default_model})",
@@ -672,6 +700,7 @@ def main() -> int:
             max_rounds=3,
             system_prompt=cap_prompt,
             force_tool_calling=True,
+            min_interval=args.delay,
         )
         print_summary([res])
         return 0
@@ -688,7 +717,13 @@ def main() -> int:
             return 1
 
     results = [
-        run_triage_agent(client, args.model, ticket, max_rounds=args.max_rounds)
+        run_triage_agent(
+            client,
+            args.model,
+            ticket,
+            max_rounds=args.max_rounds,
+            min_interval=args.delay,
+        )
         for ticket in tickets
     ]
     print_summary(results)
