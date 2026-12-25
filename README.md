@@ -145,3 +145,11 @@ Running the baseline v1 system prompt over all 12 tickets surfaced three real is
 - [x] Safety cap verified live with `--test-cap`
 - [x] Wrong tool/category choices (`T06`, `T08`) and read-only boundary (`T05`, `T11`) fixed and re-verified
 - [x] Stretch goal: `escalate_to_human(reason)` implemented and tracked across the sample set
+
+## Internship
+
+This project was built during the remote [AI engineer internship](https://www.skill-me-intern.in/internships/ai-engineer?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe AI engineer internship](https://img.shields.io/static/v1?label=SkillMe&message=AI%20engineer%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3532)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3532
